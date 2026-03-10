@@ -17,7 +17,15 @@ from routers.image_generator import image
 app = FastAPI(version=os.environ.get("APP_VERSION", "0.1.0"))
 app.include_router(description)
 app.include_router(image)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+# Restrict CORS to explicitly allowed origins.
+# Set the ALLOWED_ORIGINS env var to a comma-separated list (e.g. "https://myapp.example.com").
+# Defaults to "*" for local development; override in production.
+_raw_origins = os.environ.get("ALLOWED_ORIGINS", "*")
+_cors_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_cors_origins,
+                   allow_methods=["GET", "POST"], allow_headers=["*"])
+
 
 @app.get("/health", summary="check if server is healthy", operation_id="health")
 async def get_health():
@@ -33,6 +41,6 @@ async def get_health():
         capabilities.append("image")
 
     print("Generative AI capabilities: ", ", ".join(capabilities))
-    return JSONResponse(content=
-                        {"status": 'ok', "version": app.version, "capabilities": capabilities},
+    return JSONResponse(content={"status": 'ok', "version": app.version,
+                                 "capabilities": capabilities},
                         status_code=status.HTTP_200_OK)

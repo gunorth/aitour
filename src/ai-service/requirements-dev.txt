@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.3.5
+pylint==3.3.5
+dotenv==0.9.9

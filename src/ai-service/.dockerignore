@@ -1,1 +1,30 @@
+# Secrets and local config
 .env
+*.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Tests and dev tooling
+tests/
+test_*.py
+*_test.py
+.pylintrc
+
+# Docs and metadata
+README.md
+*.md
+
+# Version control
+.git/
+.gitignore
+
+# Editor artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
